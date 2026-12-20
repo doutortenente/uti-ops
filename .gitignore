@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Segredos e configuração local
+.env
+.env.*
+
+# Dados de plantão: nunca entram no repositório (só exemplos fictícios, em tests/)
+dados/
+entrada/
+saida/
+*.docx
+*.pdf
+*.xlsx
+
+# Sistema
+.DS_Store
