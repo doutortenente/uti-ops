@@ -1,33 +1,115 @@
 # uti-ops
 
-Operações de UTI: pipeline de dados do plantão (extração, validação, evolução e ficha-cola).
+[![Powered by Kedro](https://img.shields.io/badge/powered_by-kedro-ffc900?logo=kedro)](https://kedro.org)
 
-**Estado:** fundação. Ainda não há funcionalidade; só a estrutura do projeto, o teste de fumaça e a conferência
-automática a cada envio.
+## Overview
 
-## Estrutura
+This is your new Kedro project, which was generated using `kedro 1.9.0`.
 
-| Caminho | O que é |
-|---|---|
-| `src/uti_ops/` | O código do projeto (pacote Python instalável) |
-| `tests/` | Testes automáticos |
-| `pyproject.toml` | Ficha do projeto: nome, versão, dependências e regras de estilo |
-| `uv.lock` | Versões exatas de cada dependência (igual em todo computador) |
-| `.python-version` | Versão do Python do projeto (3.12) |
-| `.github/workflows/ci.yml` | Conferência automática no GitHub (estilo, formatação e testes) |
+Take a look at the [Kedro documentation](https://docs.kedro.org) to get started.
 
-## Como conferir
+## Rules and guidelines
 
-Precisa do [uv](https://docs.astral.sh/uv/) instalado.
+In order to get the best out of the template:
 
-```bash
-uv sync                    # instala o projeto e as ferramentas
-uv run ruff check .        # estilo
-uv run ruff format --check .   # formatação
-uv run pytest              # testes
+* Don't remove any lines from the `.gitignore` file we provide
+* Make sure your results can be reproduced by following a data engineering convention
+* Don't commit data to your repository
+* Don't commit any credentials or your local configuration to your repository. Keep all your credentials and local configuration in `conf/local/`
+
+## How to install dependencies
+
+Dependencies are declared in the `[project].dependencies` section of `pyproject.toml`.
+
+To install them with [uv](https://docs.astral.sh/uv/) (recommended), run:
+
+```
+uv sync
 ```
 
-## Regra
+This creates a virtual environment and a `uv.lock` file. Commit `uv.lock` to get reproducible environments.
 
-Dado real de plantão não entra no repositório: JSON, Word, PDF e planilha de plantão ficam fora (`.gitignore`).
-Nos testes, só exemplos fictícios.
+To add a dependency, run `uv add <package>`.
+
+### Using pip instead
+
+```
+pip install -e .
+```
+
+## How to run your Kedro pipeline
+
+You can run your Kedro project with:
+
+```
+uv run kedro run
+```
+
+(or `kedro run` if the virtual environment is already activated).
+
+## How to test your Kedro project
+
+Have a look at the file `tests/test_run.py` for instructions on how to write your tests. You can run your tests as follows:
+
+```
+uv run pytest
+```
+
+Test tools such as `pytest` are in the `dev` dependency group, which `uv sync` installs by default. If you use pip, run `pip install -e . --group dev` (pip 25.1 or newer) and then `pytest`.
+
+You can configure the coverage threshold in your project's `pyproject.toml` file under the `[tool.coverage.report]` section.
+
+
+## Project dependencies
+
+To see and update the dependency requirements for your project, use the `dependencies` list in `pyproject.toml` (or `uv add <package>`).
+
+[Further information about project dependencies](https://docs.kedro.org/en/stable/kedro_project_setup/dependencies.html#project-specific-dependencies)
+
+## How to work with Kedro and notebooks
+
+> Note: Using `kedro jupyter` or `kedro ipython` to run your notebook provides these variables in scope: `context`, 'session', `catalog`, and `pipelines`.
+>
+> Jupyter, JupyterLab, and IPython are already included in the project requirements by default, so once you have run `uv sync` (or `pip install -e .`) you will not need to take any extra steps before you use them.
+
+### Jupyter
+Jupyter is included by default. If you have removed it, reinstall it with:
+
+```
+uv add jupyter
+```
+
+After installing Jupyter, you can start a local notebook server:
+
+```
+kedro jupyter notebook
+```
+
+### JupyterLab
+JupyterLab is included by default. If you have removed it, reinstall it with:
+
+```
+uv add jupyterlab
+```
+
+You can also start JupyterLab:
+
+```
+kedro jupyter lab
+```
+
+### IPython
+And if you want to run an IPython session:
+
+```
+kedro ipython
+```
+
+### How to ignore notebook output cells in `git`
+To automatically strip out all output cell contents before committing to `git`, you can use tools like [`nbstripout`](https://github.com/kynan/nbstripout). For example, you can add a hook in `.git/config` with `nbstripout --install`. This will run `nbstripout` before anything is committed to `git`.
+
+> *Note:* Your output cells will be retained locally.
+
+## Package your Kedro project
+
+[Further information about building project documentation and packaging your project](https://docs.kedro.org/en/stable/deploy/package_a_project/#package-an-entire-kedro-project)

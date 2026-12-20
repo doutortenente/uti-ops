@@ -1,8 +1,9 @@
-# Confere o repositório a cada envio e a cada pedido de revisão: estilo, formatação e testes.
+# Confere o repositório a cada mudança: estilo, formatação e testes.
 name: ci
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:
@@ -12,25 +13,26 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  KEDRO_DISABLE_TELEMETRY: "1"
+
 jobs:
   ci:
-    runs-on: ubuntu-24.04 # mesma base do Tijolão (Mint 22.3)
-    timeout-minutes: 10
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Instalar o uv
+      - name: Instalar o uv e o Python 3.12
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: latest-known
           require-checksums: true
           enable-cache: true
-
-      - name: Instalar o Python do projeto (.python-version)
-        run: uv python install
+          python-version: "3.12"
 
       - name: Instalar o projeto (versões travadas no uv.lock)
-        run: uv sync --locked --dev
+        run: uv sync --locked
 
       - name: Estilo
         run: uv run ruff check .
