@@ -1,5 +1,3 @@
-"""uti-ops: operações de UTI — pipeline de dados do plantão."""
+"""uti-ops"""
 
-from importlib.metadata import version
-
-__version__ = version("uti-ops")
+__version__ = "0.1"
