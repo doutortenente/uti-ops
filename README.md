@@ -27,7 +27,7 @@ uv run ruff format --check .   # formatação
 uv run pytest              # testes
 ```
 
-## Regra
+## Onde ficam os dados
 
-Dado real de plantão não entra no repositório: JSON, Word, PDF e planilha de plantão ficam fora (`.gitignore`).
-Nos testes, só exemplos fictícios.
+Fora daqui. O repositório tem só o código. O material do plantão fica na pasta do plantão (OneDrive): o trabalho lê
+de lá e devolve para lá.

@@ -52,7 +52,7 @@ O formato dos documentos é o que o código atual gera e os 390 testes cobrem (m
 | # | Requisito | Origem |
 |---|---|---|
 | RQ1 | O trabalho roda sempre no mesmo ambiente dos testes: Python 3.12, LibreOffice 24.2 e fontes fixas. | Medido em 20/12: onde a fonte é outra, testes da ficha falham (causa provável) |
-| RQ2 | Dado real de plantão fica fora do repositório. Nos testes, só exemplo fictício. | Medido: o repositório é público, e o código atual já funciona assim |
+| RQ2 | O material do plantão não mora na pasta do projeto: o trabalho lê da pasta do plantão e devolve para ela. O repositório tem só código e exemplos fictícios de teste. | Palavra dele, 20/12 (é como normalmente funciona). Medido: no `plantao-ao-vivo` as pastas de entrada e saída ficavam dentro do projeto (549 MB) |
 | RQ3 | Nada decide pela data do arquivo ou pelo relógio do computador. | Medido em 19/12: o relógio do Tijolão estava mais de 3 dias atrasado |
 | RQ4 | Mudança de código entra por ramo separado, com pedido de revisão e conferência automática. Nada de editar código no meio do plantão. | Medido em 19/12: código editado às 22:30, durante o plantão. Proposta |
 | RQ5 | Sem meta de tempo por enquanto. Cada rodada registra quanto demorou, para ele decidir a meta com número. | Palavra dele, 20/12 (nunca tinha pensado nisso). Proposta (registrar o tempo) |
